@@ -146,15 +146,15 @@ document.getElementById('prn').onclick = () => window.print();
 }
 
 (function(){
-var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js", "data-qimg-5.js", "data-qimg-6.js"];
-var h=document.getElementById('hint'); if(h) h.textContent='数据加载中…（网速慢的话要等半分钟到一分钟）';
+var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js"];
+var h=document.getElementById('hint'); if(h) h.textContent='数据加载中…（网速慢，可能要等半分钟到两分钟）';
 function load(f){return new Promise(function(resolve){
   var tries=0;
   function attempt(){
     tries++;
     var done=false, s=document.createElement('script');
-    var timer=setTimeout(function(){ if(done)return; done=true; try{s.remove()}catch(e){} retry(); }, 40000);
-    function retry(){ if(tries<4){ setTimeout(attempt, 800*tries); } else { resolve(); } }
+    var timer=setTimeout(function(){ if(done)return; done=true; try{s.remove()}catch(e){} retry(); }, 120000);
+    function retry(){ if(tries<5){ setTimeout(attempt, 800*tries); } else { resolve(); } }
     s.onload=function(){ if(done)return; done=true; clearTimeout(timer); resolve(); };
     s.onerror=function(){ if(done)return; done=true; clearTimeout(timer); try{s.remove()}catch(e){} retry(); };
     s.src=f+(f.indexOf('?')<0?'?':'&')+'r='+tries;
@@ -162,7 +162,7 @@ function load(f){return new Promise(function(resolve){
   }
   attempt();
 });}
-Promise.all(files.map(load)).then(function(){ __startApp(); if(h) h.textContent=''; });
+Promise.all(files.map(load)).then(function(){ __startApp(); if(h) h.textContent=Object.keys(window.QIMG).length<30?'有些图没加载全，刷新一下页面再试':''; });
 })();
 </script>
 </body>
