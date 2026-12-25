@@ -108,13 +108,17 @@ v<sub>C</sub> = (x<sub>BC</sub> + x<sub>CD</sub>) ÷ (2T) = (x<sub>D</sub> − x
 </div>
 <main id="report" class="empty"></main>
 <footer>数据：五岳科技《2026年12月2324联考校内默认报告_物理_成绩分析》· 淅川一高各班小题分 / 学生作答明细 / 试题分析　制表：2026-12-25</footer>
-<script src="data-reports.js"></script>
-<script src="data-qimg-1.js"></script>
-<script src="data-qimg-2.js"></script>
-<script src="data-qimg-3.js"></script>
-<script src="data-qimg-4.js"></script>
-<script src="data-qimg-5.js"></script>
-<script src="data-qimg-6.js"></script>
-<script src="app.js"></script>
+<script>
+window.QIMG=window.QIMG||{};window.REPORTS=window.REPORTS||{};
+(function(){
+var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js", "data-qimg-5.js", "data-qimg-6.js", "app.js"];
+function one(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){s.remove();rej();};document.head.appendChild(s);});}
+var i=0;
+function next(){ if(i>=files.length) return; var f=files[i++]; var tries=0;
+  function go(){ one(f).then(next, function(){ if(++tries<5){ setTimeout(go, 700*tries); } else { next(); } }); }
+  go(); }
+next();
+})();
+</script>
 </body>
 </html>
