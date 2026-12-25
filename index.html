@@ -110,8 +110,43 @@ v<sub>C</sub> = (x<sub>BC</sub> + x<sub>CD</sub>) ÷ (2T) = (x<sub>D</sub> − x
 <footer>数据：五岳科技《2026年12月2324联考校内默认报告_物理_成绩分析》· 淅川一高各班小题分 / 学生作答明细 / 试题分析　制表：2026-12-25</footer>
 <script>
 window.QIMG=window.QIMG||{};window.REPORTS=window.REPORTS||{};
+function __startApp(){
+
+const REPORTS = window.REPORTS || {};
+const QIMG = window.QIMG || {};
+const code = document.getElementById('code');
+const hint = document.getElementById('hint');
+const box = document.getElementById('report');
+const algo = document.getElementById('algo');
+function show(c){
+  c = String(c).trim();
+  if (REPORTS[c]) {
+    box.innerHTML = REPORTS[c];
+    box.querySelectorAll('img[data-k]').forEach(function(im){ im.src = QIMG[im.getAttribute('data-k')] || ''; });
+    box.classList.remove('empty');
+    if (algo) algo.style.display = 'none';
+    hint.textContent = '';
+    code.value = c;
+    window.scrollTo(0, 0);
+    return true;
+  }
+  hint.textContent = '没找到考号后四位「' + c + '」的报告（本文件收的是 25、30 班 50 分及以下的 38 人，加上问卷登记的 8 人）。';
+  return false;
+}
+function go(){
+  let v = code.value.trim().replace(/\s+/g,'');
+  if (!v) return;
+  if (v.length > 4) v = v.slice(-4);
+  show(v);
+}
+code.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+document.getElementById('go').onclick = go;
+document.getElementById('prn').onclick = () => window.print();
+
+}
+
 (function(){
-var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js", "data-qimg-5.js", "data-qimg-6.js", "app.js"];
+var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js", "data-qimg-5.js", "data-qimg-6.js"];
 var h=document.getElementById('hint'); if(h) h.textContent='数据加载中…（网速慢的话要等半分钟到一分钟）';
 function load(f){return new Promise(function(resolve){
   var tries=0;
@@ -127,8 +162,7 @@ function load(f){return new Promise(function(resolve){
   }
   attempt();
 });}
-var data=files.slice(0,-1), last=files[files.length-1];
-Promise.all(data.map(load)).then(function(){ return load(last); }).then(function(){ if(h) h.textContent=''; });
+Promise.all(files.map(load)).then(function(){ __startApp(); if(h) h.textContent=''; });
 })();
 </script>
 </body>
