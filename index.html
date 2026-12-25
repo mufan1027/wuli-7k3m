@@ -112,11 +112,22 @@ v<sub>C</sub> = (x<sub>BC</sub> + x<sub>CD</sub>) ÷ (2T) = (x<sub>D</sub> − x
 window.QIMG=window.QIMG||{};window.REPORTS=window.REPORTS||{};
 (function(){
 var files=["data-reports.js", "data-qimg-1.js", "data-qimg-2.js", "data-qimg-3.js", "data-qimg-4.js", "data-qimg-5.js", "data-qimg-6.js", "app.js"];
-function one(src){return new Promise(function(res,rej){var s=document.createElement('script');s.src=src;s.onload=res;s.onerror=function(){s.remove();rej();};document.head.appendChild(s);});}
 var i=0;
-function next(){ if(i>=files.length) return; var f=files[i++]; var tries=0;
-  function go(){ one(f).then(next, function(){ if(++tries<5){ setTimeout(go, 700*tries); } else { next(); } }); }
-  go(); }
+function load(f){return new Promise(function(resolve){
+  var tries=0;
+  function attempt(){
+    tries++;
+    var done=false, s=document.createElement('script');
+    var timer=setTimeout(function(){ if(done)return; done=true; try{s.remove()}catch(e){} retry(); }, 10000);
+    function retry(){ if(tries<8){ setTimeout(attempt, 500*tries); } else { resolve(); } }
+    s.onload=function(){ if(done)return; done=true; clearTimeout(timer); resolve(); };
+    s.onerror=function(){ if(done)return; done=true; clearTimeout(timer); try{s.remove()}catch(e){} retry(); };
+    s.src=f+(f.indexOf('?')<0?'?':'&')+'r='+tries;
+    document.head.appendChild(s);
+  }
+  attempt();
+});}
+function next(){ if(i>=files.length) return; var f=files[i++]; load(f).then(next); }
 next();
 })();
 </script>
