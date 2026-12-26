@@ -64,6 +64,38 @@
   .speed button.on{background:#0f172a;color:#fff;border-color:#0f172a}
   #scrub{flex:1;min-width:120px;accent-color:#1d4ed8}
   #clock{font-variant-numeric:tabular-nums;min-width:128px;text-align:right;color:#334155;font-weight:600}
+
+  /* ================= 手机竖屏 ================= */
+  @media (max-width: 860px){
+    html,body{height:auto;overflow:auto}
+    #app{height:auto;padding:8px 10px 0;gap:8px}
+    header{white-space:normal;flex-wrap:wrap;gap:4px 8px}
+    h1{font-size:17px}
+    .sub{font-size:12px}
+    .chips{flex:1 1 100%;margin-left:0;justify-content:flex-start;gap:4px}
+    .chip{font-size:11px;padding:2px 7px}
+    main{flex-direction:column}
+    .col.left,.col.right{flex:none}
+    .scene-card,.graph-card{flex:none}
+    .cvwrap{flex:none;height:min(84vw,330px)}
+    .phase-card{padding:8px 11px 9px}
+    .ph-title{font-size:14.5px}
+    .ph-range{font-size:12px;white-space:nowrap}
+    .ph-top{flex-wrap:wrap;gap:4px 6px}
+    .ph-desc{font-size:13px}
+    .ph-eq{font-size:13.5px}
+    .ph-extra{font-size:12.5px}
+    .flow-card{padding:8px 10px}
+    .row .r1{font-size:13px}
+    .row .r2{font-size:12px}
+    footer{order:-1;position:sticky;top:0;z-index:20;margin:0;padding:6px 0 7px;flex-wrap:wrap;gap:6px;
+      background:#eef2f7;border-bottom:1px solid #dbe3ee;box-shadow:0 2px 6px rgba(15,23,42,.07);font-size:12px}
+    #scrub{flex:1 0 100%;order:5;margin:0}
+    #clock{min-width:0;margin-left:auto;font-size:12px}
+    .speed{padding:0}
+    .speed button{padding:3px 6px;font-size:12px}
+    .btn{padding:5px 10px;font-size:13px}
+  }
 </style>
 </head>
 <body>
@@ -170,22 +202,22 @@ function accOf(t){                    // [物块 a, 木板 a]
 /* ================= 四段文字 ================= */
 const PH = [
   { sym:"①", color:"#e8590c", bg:"#fff4ea", range:"0 – 0.2 s",
-    title:"刚放上传送带：物块比带慢",
+    title:"刚放上传送带：物块比带慢", short:"刚放上：比带慢",
     desc:"带以 2 m/s 向下跑，物块从静止开始——带相对物块向下滑，所以摩擦力沿传送带<b>向下</b>，和重力的下滑分力同向，一起推着物块加速。",
     eq:"a₁ = g(sin37° + μ₁cos37°) = 10 × (0.6 + 0.5×0.8) = <b>10 m/s²</b>",
     extra:"0.2 s 末：v = a₁t = 2 m/s，正好追上带速；这段位移 x₁ = ½a₁t² = <b>0.2 m</b>" },
   { sym:"②", color:"#0ca678", bg:"#e9fbf3", range:"0.2 – 2.2 s",
-    title:"超过带速：摩擦力反向了",
+    title:"超过带速：摩擦力反向了", short:"超过带速：f 反向",
     desc:"物块跑得比带快，带相对物块向上滑，摩擦沿带<b>向上</b>。沿带方向：mg sin37° = 120 N 向下，μ₁mg cos37° = 80 N 向上，净 40 N。",
     eq:"a₂ = g(sin37° − μ₁cos37°) = 10 × (0.6 − 0.4) = <b>2 m/s²</b>",
     extra:"到带底还剩 s = 8.2 − 0.2 = 8 m：v² = 2² + 2×2×8 = 36 → <b>v = 6 m/s</b>，用时 t = (6 − 2) / 2 = 2 s" },
   { sym:"③", color:"#1c7ed6", bg:"#e8f3ff", range:"2.2 – 3.7 s",
-    title:"滑上木板：物块减速，木板加速",
+    title:"滑上木板：物块减速，木板加速", short:"滑上木板：一减一加",
     desc:"物块：木板给它的摩擦向后，f = μ₂mg = 60 N，a = 60/20 = 3 m/s² 减速。木板：物块给它 60 N 向前，地面给它 40 N 向后，净 20 N，a = 20/20 = 1 m/s² 加速。",
     eq:"共速：6 − 3t = 0 + 1·t → t = 1.5 s，v = <b>1.5 m/s</b>",
     extra:"物块走 6×1.5 − ½×3×1.5² = 5.625 m；木板走 ½×1×1.5² = 1.125 m；相对滑了 <b>4.5 m</b>（木板至少 4.5 m 长）" },
   { sym:"④", color:"#7048e8", bg:"#f1ecff", range:"3.7 – 5.2 s",
-    title:"共速以后：一起减速直到停",
+    title:"共速以后：一起减速直到停", short:"共速后：一起减速",
     desc:"地面摩擦 f = μ₃(M+m)g = 0.1×40×10 = 40 N，是整体受到的阻力。物块和木板之间只要 20 N 静摩擦（≤ μ₂mg = 60 N），不会打滑。",
     eq:"a₃ = f/(M+m) = 40/40 = <b>1 m/s²</b>　停下用 1.5²/(2×1) → 1.5 s",
     extra:"一起走 1.125 m。物块在水平面上一共走了 5.625 + 1.125 = <b>6.75 m</b>" }
@@ -255,6 +287,7 @@ function tag(ctx, text, x, y, color, align, baseline){
 function drawScene(t){
   const S = fit(sceneCv); if (!S) return;
   const ctx = S.ctx, w = S.w, h = S.h;
+  const narrow = w < 560;
 
   const bg = ctx.createLinearGradient(0, 0, 0, h);
   bg.addColorStop(0, "#fbfdff"); bg.addColorStop(1, "#eef3f9");
@@ -298,20 +331,26 @@ function drawScene(t){
     ctx.fillStyle = "#64748b"; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = "#1e293b"; ctx.stroke();
     ctx.beginPath(); ctx.arc(P.x, P.y, 5, 0, Math.PI * 2); ctx.fillStyle = "#e2e8f0"; ctx.fill();
   });
-  /* 带速标注（画在带子内侧的斜面底座里，不和物块/受力箭头打架） */
-  const mp = 0.42;
-  const mpx = A.x + (B.x - A.x) * mp - nx * 36, mpy = A.y + (B.y - A.y) * mp - ny * 36;
+  /* 带速标注（桌面：画在带子内侧的斜面底座里；手机：底座太小，画到右上空白处） */
   ctx.save();
-  ctx.strokeStyle = "#475569"; ctx.fillStyle = "#475569"; ctx.lineWidth = 2.5;
-  const p2x = mpx + dx * 44, p2y = mpy + dy * 44;
-  ctx.beginPath(); ctx.moveTo(mpx, mpy); ctx.lineTo(p2x - dx * 6, p2y - dy * 6); ctx.stroke();
-  const aa = Math.atan2(dy, dx);
-  ctx.beginPath(); ctx.moveTo(p2x, p2y);
-  ctx.lineTo(p2x - 9 * Math.cos(aa - 0.42), p2y - 9 * Math.sin(aa - 0.42));
-  ctx.lineTo(p2x - 9 * Math.cos(aa + 0.42), p2y - 9 * Math.sin(aa + 0.42));
-  ctx.closePath(); ctx.fill();
-  ctx.font = "700 13px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top";
-  ctx.fillText("带 v₀ = 2 m/s 向下", mpx + dx * 22 - nx * 20, mpy + dy * 22 - ny * 20);
+  ctx.fillStyle = "#475569";
+  if (narrow){
+    ctx.font = "700 12px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("带 v₀ = 2 m/s，向下 ↓", w * 0.44, h * 0.19);
+  } else {
+    const mp = 0.42;
+    const mpx = A.x + (B.x - A.x) * mp - nx * 36, mpy = A.y + (B.y - A.y) * mp - ny * 36;
+    ctx.strokeStyle = "#475569"; ctx.fillStyle = "#475569"; ctx.lineWidth = 2.5;
+    const p2x = mpx + dx * 44, p2y = mpy + dy * 44;
+    ctx.beginPath(); ctx.moveTo(mpx, mpy); ctx.lineTo(p2x - dx * 6, p2y - dy * 6); ctx.stroke();
+    const aa = Math.atan2(dy, dx);
+    ctx.beginPath(); ctx.moveTo(p2x, p2y);
+    ctx.lineTo(p2x - 9 * Math.cos(aa - 0.42), p2y - 9 * Math.sin(aa - 0.42));
+    ctx.lineTo(p2x - 9 * Math.cos(aa + 0.42), p2y - 9 * Math.sin(aa + 0.42));
+    ctx.closePath(); ctx.fill();
+    ctx.font = "700 13px " + FONT; ctx.textAlign = "center"; ctx.textBaseline = "top";
+    ctx.fillText("带 v₀ = 2 m/s 向下", mpx + dx * 22 - nx * 20, mpy + dy * 22 - ny * 20);
+  }
   ctx.restore();
 
   /* 木板 */
@@ -327,8 +366,9 @@ function drawScene(t){
   grd.addColorStop(0, "#c79a6b"); grd.addColorStop(1, "#a5774c");
   ctx.fillStyle = grd; ctx.strokeStyle = "#7f5539"; ctx.lineWidth = 1.6;
   roundRect(ctx, bl, topY, BLEN * u, bh, 3); ctx.fill(); ctx.stroke();
-  ctx.font = "600 12.5px " + FONT; ctx.fillStyle = "#8a6a4b"; ctx.textAlign = "center"; ctx.textBaseline = "top";
-  ctx.fillText("木板 M = 20 kg", bl + BLEN * u / 2, gy + 15);
+  ctx.font = "600 12.5px " + FONT; ctx.fillStyle = "#8a6a4b"; ctx.textBaseline = "top";
+  if (narrow){ ctx.textAlign = "left"; ctx.fillText("木板 M = 20 kg", bl, gy + 15); }
+  else { ctx.textAlign = "center"; ctx.fillText("木板 M = 20 kg", bl + BLEN * u / 2, gy + 15); }
 
   /* 物块 */
   let cx, cy;
@@ -380,35 +420,43 @@ function drawScene(t){
   /* HUD（右上角） */
   const v1 = vb(t).toFixed(2), v2 = vm(t).toFixed(2);
   const [a1, a2] = accOf(t);
-  const lines = [
+  const lines = narrow ? [
+    "t = " + t.toFixed(2) + " s",
+    "v物 = " + v1 + " m/s",
+    "v板 = " + v2 + " m/s",
+    "a物 = " + (a1 > 0 ? "+" : "") + a1 + "  a板 = " + (a2 > 0 ? "+" : "") + a2
+  ] : [
     "t = " + t.toFixed(2) + " s",
     "物块 v = " + v1 + " m/s",
     "木板 v = " + v2 + " m/s",
     "物块 a = " + (a1 > 0 ? "+" : "") + a1 + "　木板 a = " + (a2 > 0 ? "+" : "") + a2
   ];
-  const boxW = 212, boxH = 16 + lines.length * 19;
+  const lh = narrow ? 16 : 19;
+  const boxW = narrow ? 128 : 212, boxH = (narrow ? 12 : 16) + lines.length * lh;
   ctx.fillStyle = "rgba(15,23,42,.86)";
-  roundRect(ctx, w - boxW - 12, 12, boxW, boxH, 9); ctx.fill();
-  ctx.font = "600 13.5px Consolas," + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
+  roundRect(ctx, w - boxW - (narrow ? 8 : 12), narrow ? 10 : 12, boxW, boxH, 9); ctx.fill();
+  ctx.font = (narrow ? "600 11.5px " : "600 13.5px ") + "Consolas," + FONT; ctx.textAlign = "left"; ctx.textBaseline = "top";
   lines.forEach((s, i) => {
     ctx.fillStyle = i === 0 ? "#fde68a" : "#e2e8f0";
-    ctx.fillText(s, w - boxW + 2, 20 + i * 19);
+    ctx.fillText(s, w - boxW + (narrow ? 0 : 2), (narrow ? 16 : 20) + i * lh);
   });
 
   /* 阶段徽标（左上角） */
   const ph = PH[p];
-  ctx.font = "800 15px " + FONT;
-  const tw = ctx.measureText(ph.sym + " " + ph.title).width;
+  const btxt = narrow ? (ph.short || ph.title) : ph.title;
+  ctx.font = (narrow ? "800 12.5px " : "800 15px ") + FONT;
+  const tw = ctx.measureText(ph.sym + " " + btxt).width;
   ctx.fillStyle = ph.color;
-  roundRect(ctx, 14, 12, tw + 26, 30, 8); ctx.fill();
+  roundRect(ctx, narrow ? 8 : 14, narrow ? 10 : 12, tw + (narrow ? 18 : 26), narrow ? 26 : 30, 8); ctx.fill();
   ctx.fillStyle = "#fff"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
-  ctx.fillText(ph.sym + " " + ph.title, 27, 28);
+  ctx.fillText(ph.sym + " " + btxt, narrow ? 17 : 27, narrow ? 23 : 28);
 }
 
 /* ================= v-t 图 ================= */
 function drawGraph(t){
   const S = fit(graphCv); if (!S) return;
   const ctx = S.ctx, w = S.w, h = S.h;
+  const narrow = w < 560;
   ctx.clearRect(0, 0, w, h);
   ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h);
 
@@ -456,7 +504,7 @@ function drawGraph(t){
   ctx.save(); ctx.setLineDash([6, 5]); ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.moveTo(X(0), Y(2)); ctx.lineTo(X(T2), Y(2)); ctx.stroke(); ctx.restore();
   ctx.fillStyle = "#64748b"; ctx.font = "600 12px " + FONT; ctx.textAlign = "right"; ctx.textBaseline = "bottom";
-  ctx.fillText("带 v₀ = 2 m/s", X(T2) - 4, Y(2) - 3);
+  ctx.fillText(narrow ? "v₀ = 2" : "带 v₀ = 2 m/s", X(T2) - 4, Y(2) - 3);
 
   // 全程淡线
   const bpts = [[0, 0], [T1, 2], [T2, 6], [T3, 1.5], [T4, 0]];
@@ -488,8 +536,13 @@ function drawGraph(t){
   ctx.stroke();
 
   // 关键点
-  const keys = [[T1, 2, "0.2 s, 2 m/s", "left", -6, -12], [T2, 6, "2.2 s, 6 m/s", "right", -6, 12],
-                [T3, 1.5, "3.7 s, 1.5 m/s", "right", -6, 16], [T4, 0, "5.2 s, 0", "left", 6, -8]];
+  const klab = narrow ? ["0.2s, 2", "2.2s, 6", "3.7s, 1.5", "5.2s, 0"]
+                      : ["0.2 s, 2 m/s", "2.2 s, 6 m/s", "3.7 s, 1.5 m/s", "5.2 s, 0"];
+  const keys = narrow
+    ? [[T1, 2, klab[0], "left", -4, -15], [T2, 6, klab[1], "right", -12, 14],
+       [T3, 1.5, klab[2], "right", -10, 20], [T4, 0, klab[3], "right", -8, -12]]
+    : [[T1, 2, klab[0], "left", -6, -12], [T2, 6, klab[1], "right", -6, 12],
+       [T3, 1.5, klab[2], "right", -6, 16], [T4, 0, klab[3], "left", 6, -8]];
   ctx.font = "700 12px " + FONT;
   keys.forEach(([tt, v, s, al, ox, oy]) => {
     ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(X(tt), Y(v), 5.5, 0, Math.PI * 2); ctx.fill();
@@ -502,14 +555,18 @@ function drawGraph(t){
   ctx.font = "600 12px " + FONT; ctx.fillStyle = "#9a3412"; ctx.textAlign = "left"; ctx.textBaseline = "middle";
   ctx.fillText("a₁=10", X(0.36), Y(0.6));
   ctx.fillStyle = "#0b7285"; ctx.fillText("a₂=2", X(0.55), Y(4.6));
-  ctx.fillStyle = "#1864ab"; ctx.textAlign = "left";
-  ctx.fillText("物块 3 减速", X(2.42), Y(4.9));
-  ctx.fillText("木板 1 加速", X(2.42), Y(4.1));
+  if (!narrow){
+    ctx.fillStyle = "#1864ab"; ctx.textAlign = "left";
+    ctx.fillText("物块 3 减速", X(2.42), Y(4.9));
+    ctx.fillText("木板 1 加速", X(2.42), Y(4.1));
+  }
   ctx.fillStyle = "#5f3dc4"; ctx.textAlign = "center";
-  ctx.fillText("共速 1.5，一起 a=1 减速", X(4.45), Y(2.9));
-  ctx.fillStyle = "#94a3b8"; ctx.font = "600 11.5px " + FONT;
-  ctx.fillText("面积 5.625 m", X(2.95), Y(2.7));
-  ctx.textAlign = "left"; ctx.fillText("1.125 m", X(4.15), Y(0.75));
+  ctx.fillText(narrow ? "共速 1.5，a=1" : "共速 1.5，一起 a=1 减速", X(4.45), Y(2.9));
+  if (!narrow){
+    ctx.fillStyle = "#94a3b8"; ctx.font = "600 11.5px " + FONT;
+    ctx.fillText("面积 5.625 m", X(2.95), Y(2.7));
+    ctx.textAlign = "left"; ctx.fillText("1.125 m", X(4.15), Y(0.75));
+  }
 
   // 当前点
   const bx = X(t), by = Y(Math.max(0, vb(t)));
